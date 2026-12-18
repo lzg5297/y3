@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="/_ohmygame/plugin-ui.css">
+<script type="module" src="/_ohmygame/ui/1/index.js"></script>
+<script type="module" src="panel.js"></script>
+<style>
+#details,#results,pre{overflow-wrap:anywhere;line-height:1.7}#details{color:var(--color-text-secondary)}
+pre{background:var(--color-stage);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-3);margin:0;white-space:pre-wrap;min-height:115px;max-height:45vh;overflow:auto;font-size:12px}
+#results div{padding:var(--space-2) 0;border-bottom:1px solid var(--color-border);white-space:pre-wrap}
+</style></head><body>
+<omg-panel>
+<omg-button slot="header" id="launch_game" variant="primary" disabled>启动</omg-button>
+<omg-button slot="header" id="restart_game" disabled>重启</omg-button>
+<omg-button slot="header" id="stop_game" disabled>停止</omg-button>
+<omg-button slot="header" id="refresh" variant="ghost">刷新</omg-button>
+<omg-stack gap="3">
+<omg-status id="state" tone="busy">正在检测地图…</omg-status>
+<div id="details"></div><omg-status id="message" hidden></omg-status>
+<omg-tabs value="logs">
+<omg-tab name="logs" heading="日志与终端"><omg-stack gap="3">
+<omg-stack direction="row" align="center" wrap><omg-select id="source" value="helper"><option value="helper">助手日志</option><option value="game">脚本日志</option><option value="editor">编辑器日志</option></omg-select><omg-button id="read">读取</omg-button></omg-stack>
+<pre id="log">启动游戏后，这里会显示连接状态和游戏输出。</pre>
+<omg-textarea id="lua" rows="2" label="Lua 控制台" placeholder="print(1 + 2)"></omg-textarea>
+<omg-button id="send" disabled>执行 Lua</omg-button>
+</omg-stack></omg-tab>
+<omg-tab name="objects" heading="物编搜索"><omg-stack gap="3"><omg-input id="query" label="名称、编号或字段" placeholder="#关羽.attack_phy"></omg-input><omg-button id="search">搜索</omg-button><div id="results"></div></omg-stack></omg-tab>
+<omg-tab name="settings" heading="设置"><omg-stack gap="3">
+<omg-input id="editorPath" label="编辑器路径 · 全局" placeholder="自动查找 Editor.exe"></omg-input>
+<omg-input id="mapPath" label="地图或项目目录" placeholder="默认使用当前项目的入口关卡"></omg-input>
+<omg-input id="helperPort" label="助手端口" hint="0 为自动分配。更改后请停止再启动。" value="0"></omg-input>
+<omg-stack direction="row" wrap><omg-button id="save" disabled>保存设置</omg-button><omg-button id="open_folder" disabled>打开地图目录</omg-button></omg-stack>
+</omg-stack></omg-tab></omg-tabs>
+</omg-stack></omg-panel></body></html>
