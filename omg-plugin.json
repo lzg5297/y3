@@ -1,0 +1,10 @@
+{
+  "name":"y3", "version":"0.2.0",
+  "displayName":{"en":"Y3 Dev Helper","zh-CN":"Y3 开发助手"},
+  "description":{"en":"Launch Y3 maps, inspect logs, run Lua and search objects.","zh-CN":"运行 Y3 地图、查看日志、执行 Lua 和搜索物编。"},
+  "homepage":"https://github.com/lzg5297/y3-dev-helper",
+  "categories":["engine","testing"], "icon":"assets/icon.svg",
+  "programs":{"node":{"about":"Node.js for the Y3 game connection","find":["node","~/AppData/Local/OhMyGame/lib/omg/node.exe"]}},
+  "skills":"skills", "entries":"./entries.mjs",
+  "pages":[{"id":"panel","place":"project","file":"pages/panel.html","title":{"en":"Y3 Dev Helper","zh-CN":"Y3 开发助手"}}]
+}
